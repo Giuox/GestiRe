@@ -1,0 +1,38 @@
+directories:
+  output: release/${version}
+  buildResources: build
+$schema: https://raw.githubusercontent.com/electron-userland/electron-builder/master/packages/app-builder-lib/scheme.json
+appId: com.gestire.app
+asar: true
+productName: GestiRe
+files:
+  - filter:
+      - dist
+      - dist-electron
+mac:
+  target:
+    - dmg
+  artifactName: ${productName}-Mac-${version}-Installer.${ext}
+win:
+  target:
+    - target: nsis
+      arch:
+        - x64
+    - portable
+  artifactName: ${productName}-Windows-${version}-${arch}.${ext}
+nsis:
+  oneClick: false
+  perMachine: false
+  allowToChangeInstallationDirectory: true
+  deleteAppDataOnUninstall: false
+linux:
+  target:
+    - AppImage
+  artifactName: ${productName}-Linux-${version}.${ext}
+forceCodeSigning: false
+publish:
+  - provider: github
+    owner: Giuox
+    repo: GestiRe
+    releaseType: draft
+electronVersion: 30.5.1
